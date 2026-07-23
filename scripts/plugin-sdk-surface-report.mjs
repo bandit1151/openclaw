@@ -156,7 +156,8 @@ export function readPluginSdkSurfaceBudgets(env = process.env) {
       // +1: outbound formatting capability profile.
       // +3: plugin approval reviewer-detail cap/truncator and sanitize-with-status variant.
       // +1: canonical incognito session classifier for storage-safe plugin behavior.
-      4695,
+      // +1: typed owner-required error for session store path resolution.
+      4696,
       env,
     ),
     publicFunctionExports: readPluginSdkSurfaceBudgetEnv(
