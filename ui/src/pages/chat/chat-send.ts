@@ -2,6 +2,7 @@
 import { isNonTerminalAgentRunStatus } from "../../../../src/shared/agent-run-status.js";
 import { GatewayRequestError } from "../../api/gateway.ts";
 import { setLastActiveSessionKey } from "../../app/settings.ts";
+import { t } from "../../i18n/index.ts";
 import type { ChatAttachment, ChatQueueItem } from "../../lib/chat/chat-types.ts";
 import { scopedAgentIdForSession, visibleSessionMatches } from "../../lib/sessions/index.ts";
 import { generateUUID } from "../../lib/uuid.ts";
@@ -10,7 +11,7 @@ import {
   releaseChatAttachmentPayloads,
 } from "./attachment-payload-store.ts";
 import type { ChatCommandResetOptions } from "./chat-commands.ts";
-import { loadChatHistory, type ChatState } from "./chat-history.ts";
+import { loadChatBranches, loadChatHistory, type ChatState } from "./chat-history.ts";
 import {
   flushStoredChatOutbox,
   retryableGatewayDelayMs,
@@ -40,7 +41,11 @@ import {
   updateQueuedSendItem,
   waitForPendingChatSettings,
 } from "./chat-send-queue-state.ts";
-import { requestChatSend, requestSkillWorkshopRevisionChatSend } from "./chat-send-request.ts";
+import {
+  isActiveLeafChangedError,
+  requestChatSend,
+  requestSkillWorkshopRevisionChatSend,
+} from "./chat-send-request.ts";
 import {
   chatSendAckServerTimingEventFields,
   recordChatSendTiming,
@@ -335,6 +340,9 @@ export async function sendQueuedChatMessage(
           runId,
           sessionKey,
           agentId: prepared.agentId,
+          ...(opts?.expectedLeafEntryId !== undefined
+            ? { expectedLeafEntryId: opts.expectedLeafEntryId }
+            : {}),
           ...(prepared.replyToId ? { replyToId: prepared.replyToId } : {}),
         });
     updateChatSendAckTiming(host, runId, ack, sendingItem, requestStartedAtMs);
@@ -462,6 +470,24 @@ export async function sendQueuedChatMessage(
     return retireOnAck ? "sent" : "pending";
   } catch (err) {
     finishScopedChatSending(host, sendingScope);
+    if (isActiveLeafChangedError(err)) {
+      const error = t("chat.sendErrors.activeLeafChanged");
+      updateQueuedSendItem(host, storageMode, sessionKey, id, (item) => ({
+        ...item,
+        sendError: error,
+        sendState: "failed",
+      }));
+      if (isVisibleSession()) {
+        setChatError(host, error);
+        restoreComposerAfterFailedSend(host, opts ?? {});
+        void Promise.all([
+          loadChatHistory(host as unknown as ChatState),
+          loadChatBranches(host as unknown as ChatState),
+        ]);
+      }
+      recordChatSendTiming(host, prepared, "failed", prepared.sendSubmittedAtMs, { error });
+      return "failed";
+    }
     const error = formatConnectError(err);
     const recoverable =
       err instanceof GatewayRequestError
@@ -593,6 +619,7 @@ export async function sendChatMessageNow(
     restoreDraft?: boolean;
     attachments?: ChatAttachment[];
     previousAttachments?: ChatAttachment[];
+    expectedLeafEntryId?: string | null;
     restoreAttachments?: boolean;
     refreshSessions?: boolean;
     routingSessionKey?: string;
@@ -632,6 +659,9 @@ export async function sendChatMessageNow(
       {
         previousDraft: opts?.previousDraft,
         previousAttachments: opts?.previousAttachments,
+        ...(opts?.expectedLeafEntryId !== undefined
+          ? { expectedLeafEntryId: opts.expectedLeafEntryId }
+          : {}),
         routingSessionKey: opts?.routingSessionKey ?? queuedSessionKey,
         storageMode,
       },
@@ -653,6 +683,9 @@ export async function sendChatMessageNow(
       {
         previousDraft: opts?.previousDraft,
         previousAttachments: opts?.previousAttachments,
+        ...(opts?.expectedLeafEntryId !== undefined
+          ? { expectedLeafEntryId: opts.expectedLeafEntryId }
+          : {}),
         routingSessionKey: opts?.routingSessionKey ?? queuedSessionKey,
       },
     );
