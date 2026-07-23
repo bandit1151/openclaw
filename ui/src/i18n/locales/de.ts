@@ -602,6 +602,8 @@ export const de: TranslationMap = {
     worktreeName: "Worktree-Name",
     worktreeNamePlaceholder: "auto",
     worktreeNameInvalid: "Worktree-Namen verwenden Kleinbuchstaben, Ziffern und Bindestriche.",
+    incognito: "Inkognito",
+    incognitoDescription: "Diesen Thread nur bis zum Neustart des Gateway behalten",
     messagePlaceholder: "Woran soll diese Sitzung arbeiten?",
     readingAttachment: "Anhang wird gelesen",
     start: "Sitzung starten",
@@ -623,6 +625,7 @@ export const de: TranslationMap = {
     limit: "Limit",
     filters: "Filter",
     createdBy: "Erstellt von {name}",
+    archivedBy: "Archiviert von {name}",
     filterByCreator: "Nach Ersteller filtern",
     allCreators: "Alle Personen",
     filterControls: "Sitzungsfilter",
@@ -682,6 +685,8 @@ export const de: TranslationMap = {
     openWorkboardCard: "Workboard-Karte öffnen",
     dashboardAvailable: "Dashboard verfügbar",
     approvalNeeded: "Freigabe erforderlich",
+    queuedMessage: "{count} Nachricht zum Senden in Warteschlange",
+    queuedMessages: "{count} Nachrichten zum Senden in Warteschlange",
     noSessions: "Keine Sitzungen gefunden.",
     noActiveSessions: "Keine aktiven Threads.",
     noArchivedSessions: "Keine archivierten Sitzungen.",
@@ -749,6 +754,7 @@ export const de: TranslationMap = {
     unread: "Unread",
     worktreeSession: "Worktree session",
     automationAttached: "Automation attached",
+    incognito: "Inkognito-Thread",
     cloudWorkerPlacement: "Cloud-Worker: {state}",
     cloudWorkerPlacementConflict: "Cloud-Worker: {state} · 1 Workspace-Konflikt",
     cloudWorkerPlacementConflicts: "Cloud-Worker: {state} · {count} Workspace-Konflikte",
@@ -2443,6 +2449,8 @@ export const de: TranslationMap = {
     toolRuns: "{count} Ausführungen",
     identity: {
       title: "Identität",
+      menuLabel: "Identitätsmenü",
+      menuButtonLabel: "Identitäts- und App-Menü für {name}",
       description: "Ihr Profil auf diesem Gateway.",
       loading: "Ihre Identität wird geladen…",
       profileUnavailable: "Ihr Identitätsprofil konnte nicht geladen werden.",
@@ -3069,6 +3077,7 @@ export const de: TranslationMap = {
     eventStale: "Veraltete Sitzung",
   },
   connection: {
+    queuedCount: "{count} in Warteschlange",
     reconnecting: "Verbindung wird wiederhergestellt…",
     retryNow: "Jetzt erneut versuchen",
     access: {
@@ -3744,6 +3753,16 @@ export const de: TranslationMap = {
   },
   login: {
     subtitle: "Gateway-Dashboard",
+    deviceAuthMigration: {
+      banner: "Dieser Browser benötigt nach dem Update noch eine einmalige Gerätefreigabe.",
+      action: "Diesen Browser sichern",
+      secureContextRequired:
+        "Dieser veraltete Browser bleibt vorübergehend verfügbar. Öffnen Sie ihn erneut über HTTPS oder localhost, um ihn mit einer Geräteidentität zu sichern.",
+      pendingUnavailable:
+        "Die Browser-Kopplungsanfrage ist noch nicht verfügbar. Versuchen Sie es gleich noch einmal.",
+      loadFailed: "Die Kopplungsanfrage dieses Browsers konnte nicht geladen werden: {error}",
+      approvalFailed: "Dieser Browser konnte nicht gesichert werden: {error}",
+    },
     passwordPlaceholder: "optional",
     showToken: "Token anzeigen",
     hideToken: "Token ausblenden",
@@ -3856,6 +3875,19 @@ export const de: TranslationMap = {
     },
     outputTokens: "{count} Ausgabe-Tokens",
     archivedSessionDisabled: "Stellen Sie diese Sitzung wieder her, um Nachrichten zu senden.",
+    sessionSharing: {
+      menu: "Thread-Freigabe",
+      current: "Thread-Sichtbarkeit: {visibility}",
+      visibility: "Sichtbarkeit",
+      shared: "Geteilt",
+      readOnly: "Schreibgeschützt",
+      suggest: "Vorschlagen",
+      draft: "Entwurf",
+      members: "Mitglieder",
+      selected: "Mitglied",
+      noPeople: "Keine gekoppelten Personen gefunden.",
+      readOnlyNotice: "Nur der Thread-Inhaber und Mitglieder können in diesem Thread agieren.",
+    },
     loadOlder: "Ältere laden",
     sessionHeader: {
       renameTooltip: "Sitzung umbenennen",
@@ -3869,6 +3901,7 @@ export const de: TranslationMap = {
       copyPath: "Pfad kopieren",
       copyBranch: "Branch-Namen kopieren",
       copied: "Kopiert",
+      incognito: "Inkognito-Thread",
       branches: "Thread-Branches",
       branchSwitchUnavailable: "Branch-Wechsel ist nicht verfügbar, während der Agent arbeitet.",
       branchSwitchRequiresAdmin: "Branch-Wechsel erfordert Operator-Admin-Zugriff.",
@@ -4161,6 +4194,7 @@ export const de: TranslationMap = {
       openInCanvas: "In Canvas öffnen",
       reply: "Antworten",
       replyToMessage: "Auf Nachricht antworten",
+      replyingTo: "Antwort an {name}",
       rewind: "Zurückspulen",
       rewindConfirm: "Zum Zeitpunkt vor dieser Nachricht zurückspulen?",
       rewindToHere: "Bis hierhin zurückspulen",
@@ -4259,6 +4293,8 @@ export const de: TranslationMap = {
       placeholderDisconnected: "Connect to the gateway to start chatting...",
       offlineHint:
         "Offline – Nachrichten werden in die Warteschlange gestellt und gesendet, sobald die Verbindung wiederhergestellt ist.",
+      offlineQueuedHint:
+        "Offline – {count} in der Warteschlange; Nachrichten werden gesendet, sobald die Verbindung wiederhergestellt ist.",
       preparingModel: "Modell wird vorbereitet...",
       responding: "{name} antwortet...",
       sendingMessage: "Nachricht wird gesendet...",
