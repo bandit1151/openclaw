@@ -35,7 +35,7 @@ describe("runEmbeddedAttempt bootstrap warning prompt assembly", () => {
     });
 
     expect(systemPrompt).toContain("hook context");
-    expect(systemPrompt).toContain("[Bootstrap truncation warning]");
+    expect(systemPrompt).toContain("[OpenClaw runtime metadata: bootstrap truncation warning]");
     expect(systemPrompt).toContain("- AGENTS.md: 200 raw -> 20 injected");
     expect(systemPrompt).toContain("hello");
   });

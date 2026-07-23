@@ -212,8 +212,8 @@ describe("composeSystemPromptWithHookContext", () => {
     expect(turns[0]?.prompt.startsWith("hello")).toBe(true);
     expect(turns[1]?.prompt).toBe("hello again");
     expect(turns[2]?.prompt.startsWith("hello once more")).toBe(true);
-    expect(turns[0]?.prompt).toContain("[Bootstrap truncation warning]");
-    expect(turns[2]?.prompt).toContain("[Bootstrap truncation warning]");
+    expect(turns[0]?.prompt).toContain("[OpenClaw runtime metadata: bootstrap truncation warning]");
+    expect(turns[2]?.prompt).toContain("[OpenClaw runtime metadata: bootstrap truncation warning]");
   });
 });
 

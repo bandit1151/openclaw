@@ -9,6 +9,7 @@ import {
   DEFAULT_HEARTBEAT_FILENAME,
   DEFAULT_IDENTITY_FILENAME,
   DEFAULT_MEMORY_FILENAME,
+  DEFAULT_SOUL_FILENAME,
   DEFAULT_TOOLS_FILENAME,
   DEFAULT_USER_FILENAME,
   ensureAgentWorkspace,
@@ -231,6 +232,34 @@ describe("loadWorkspaceBootstrapFiles", () => {
 
     const files = await loadWorkspaceBootstrapFiles(tempDir);
     expectSingleMemoryEntry(files, "memory");
+  });
+
+  it("loads bulky TOOLS.md after identity, user, heartbeat, bootstrap, and memory files", async () => {
+    const tempDir = await makeTempWorkspace("openclaw-workspace-");
+    for (const name of [
+      DEFAULT_AGENTS_FILENAME,
+      DEFAULT_SOUL_FILENAME,
+      DEFAULT_IDENTITY_FILENAME,
+      DEFAULT_USER_FILENAME,
+      DEFAULT_HEARTBEAT_FILENAME,
+      DEFAULT_BOOTSTRAP_FILENAME,
+      DEFAULT_MEMORY_FILENAME,
+      DEFAULT_TOOLS_FILENAME,
+    ] as const) {
+      await writeWorkspaceFile({ dir: tempDir, name, content: name });
+    }
+
+    const files = await loadWorkspaceBootstrapFiles(tempDir);
+    expect(files.map((file) => file.name)).toEqual([
+      DEFAULT_AGENTS_FILENAME,
+      DEFAULT_SOUL_FILENAME,
+      DEFAULT_IDENTITY_FILENAME,
+      DEFAULT_USER_FILENAME,
+      DEFAULT_HEARTBEAT_FILENAME,
+      DEFAULT_BOOTSTRAP_FILENAME,
+      DEFAULT_MEMORY_FILENAME,
+      DEFAULT_TOOLS_FILENAME,
+    ]);
   });
 
   it("ignores lowercase memory.md when MEMORY.md is absent", async () => {
